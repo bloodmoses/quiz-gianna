@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Gianna Quiz">
+    <title>Gianna Quiz</title>
+    <style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1d1d1f;
+    background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 25%, #6C5B7B 50%, #355C7D 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 1px rgba(0,0,0,0.1);
+}
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+h1 {
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+.subtitle {
+    font-size: 15px;
+    font-style: italic;
+    color: #86868b;
+    font-weight: 400;
+}
+.form-group {
+    margin-bottom: 24px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+.form-control {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #d2d2d7;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #f5f5f7;
+    transition: all 0.25s ease;
+}
+.form-control:focus {
+    outline: none;
+    border-color: #FF6B9D;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+}
+.checkbox-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 2px solid #d2d2d7;
+    border-radius: 12px;
+    padding: 12px;
+    background: #f5f5f7;
+}
+.checkbox-list label {
+    display: block;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: normal;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.checkbox-list label:hover {
+    background: rgba(255, 107, 157, 0.1);
+}
+.checkbox-list input {
+    margin-right: 10px;
+    accent-color: #FF6B9D;
+}
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+}
+.btn-primary:active {
+    transform: translateY(0);
+}
+.btn-back {
+    padding: 10px 18px;
+    background: #86868b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-back:hover {
+    background: #6e6e73;
+    transform: translateY(-1px);
+}
+.hidden { display: none !important; }
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.quiz-progress {
+    color: #86868b;
+    font-size: 14px;
+    font-weight: 500;
+}
+#question-container {
+    margin: 30px 0;
+    padding: 24px;
+    background: #f5f5f7;
+    border-radius: 12px;
+}
+.question-text {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #1d1d1f;
+    letter-spacing: -0.3px;
+}
+.options-list {
+    list-style: none;
+}
+.options-list li {
+    margin-bottom: 12px;
+}
+.options-list label {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.options-list label:hover {
+    border-color: #FF6B9D;
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.15);
+}
+.options-list input {
+    margin-right: 12px;
+    accent-color: #FF6B9D;
+}
+.answer-input {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #d2d2d7;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #f5f5f7;
+    transition: all 0.25s ease;
+}
+.answer-input:focus {
+    outline: none;
+    border-color: #FF6B9D;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+}
+.feedback {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 4px solid #FFC107;
+    background: rgba(255, 193, 7, 0.15);
+}
+.feedback.correct {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border-left-color: #34C759;
+}
+.feedback.incorrect {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-left-color: #FF3B30;
+}
+.nav-buttons {
+    margin-top: 24px;
+}
+#results {
+    margin-top: 32px;
+}
+.score-summary {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    color: #1d1d1f;
+    letter-spacing: -0.5px;
+}
+.result-item {
+    margin-bottom: 16px;
+    padding: 20px;
+    background: #f5f5f7;
+    border-radius: 12px;
+    border-left: 4px solid #d2d2d7;
+    transition: all 0.25s ease;
+}
+.result-item:hover {
+    transform: translateX(4px);
+}
+.result-item.correct {
+    border-left-color: #34C759;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+.result-item.incorrect {
+    border-left-color: #FF3B30;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Setup Screen -->
+        <div id="setup-screen">
+            <div class="header">
+                <h1>Quiz Maker 2.0</h1>
+                <p class="subtitle">A Steve and Elijah Pearse Project</p>
+            </div>
+
+            <div class="form-group">
+                <label>Subject:</label>
+                <select id="subject-select" class="form-control">
+                    <option value="">-- Select Subject --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Sections (pick one or more):</label>
+                <div id="sections-list" class="checkbox-list"></div>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="show-feedback" checked>
+                    Show feedback after each question
+                </label>
+            </div>
+
+            <button id="start-quiz-btn" class="btn-primary">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden">
+            <div class="quiz-header">
+                <button id="back-btn" class="btn-back">← Back to Setup</button>
+                <div class="quiz-progress">
+                    Question <span id="current">1</span> / <span id="total">0</span>
+                </div>
+            </div>
+
+            <div id="question-container"></div>
+
+            <div class="nav-buttons">
+                <button id="next-btn" class="btn-primary">Next →</button>
+            </div>
+
+            <div id="results" class="hidden"></div>
+        </div>
+    </div>
+
+    <script>
+// All questions organized by subject/section
+const ALL_QUESTIONS = {"History": {"Chapter 1 - Book Reading": [{"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The earliest period of human history is called the ____ Age.", "type": "Short Answer", "options": [], "correct_answer": "Stone", "feedback": "Historians call the early period of human history the Stone Age."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Early humans who regularly moved from place to place were called:", "type": "Single Choice", "options": ["Farmers", "Nomads", "Anthropologists", "Historians"], "correct_answer": "Nomads", "feedback": "Paleolithic people were nomads who moved to hunt animals and gather food."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Paleolithic people adapted to their environment by making tools and using fire.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Tools and fire helped Paleolithic people survive."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Which of the following was an important discovery of Paleolithic people?", "type": "Single Choice", "options": ["Fire", "The plow", "Writing", "Papyrus"], "correct_answer": "Fire", "feedback": "Paleolithic people tamed fire for warmth, protection, and cooking."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Paleolithic cave paintings often showed:", "type": "Single Choice", "options": ["Animals", "Gods", "Weapons", "Plants"], "correct_answer": "Animals", "feedback": "Cave art often showed animals and may have had religious meaning."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "During the Ice Ages, people survived by using fire, warm clothing, and sturdy _____.", "type": "Short Answer", "options": [], "correct_answer": "Shelters", "feedback": "Early humans built caves or animal-hide shelters to survive the cold."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The shift from hunting and gathering to farming is known as the:", "type": "Single Choice", "options": ["Bronze Age", "Neolithic Age", "Ice Age", "Stone Age"], "correct_answer": "Neolithic Age", "feedback": "Farming began in the Neolithic Age, also called the New Stone Age."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Domestication refers to:", "type": "Single Choice", "options": ["Taming animals and plants", "Building homes of mud brick", "Developing written laws", "Specializing in jobs"], "correct_answer": "Taming animals and plants", "feedback": "Neolithic people domesticated animals and plants for human use."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Which of these was a Neolithic community?", "type": "Multiple Choice", "options": ["Jericho", "\u00c7atal H\u00fcy\u00fck", "Babylon", "Uruk"], "correct_answer": ["Jericho", "\u00c7atal H\u00fcy\u00fck"], "feedback": "Both Jericho and \u00c7atal H\u00fcy\u00fck were early Neolithic villages."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Specialization in the Neolithic Age meant:", "type": "Single Choice", "options": ["People all farmed the same crops", "People developed different kinds of jobs", "People built stronger shelters", "People worshiped in ziggurats"], "correct_answer": "People developed different kinds of jobs", "feedback": "Extra food allowed some people to work as potters, weavers, or toolmakers."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The period after 4000 B.C. when people mixed copper and tin to make stronger tools is called the ____ Age.", "type": "Short Answer", "options": [], "correct_answer": "Bronze", "feedback": "The Bronze Age lasted from about 3000 to 1200 B.C."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Mesopotamia means \u201cthe land between the rivers.\u201d Which rivers were these?", "type": "Multiple Choice", "options": ["Tigris", "Euphrates", "Nile", "Indus"], "correct_answer": ["Tigris", "Euphrates"], "feedback": "Farming in Mesopotamia depended on the Tigris and Euphrates."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "A civilization is best defined as:", "type": "Single Choice", "options": ["A small farming village", "A society with cities, government, art, religion, class divisions, and writing", "A group of nomads", "A kingdom ruled by one family"], "correct_answer": "A society with cities, government, art, religion, class divisions, and writing", "feedback": "Civilizations are complex societies with organized structures."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Each Sumerian city built a large temple called a:", "type": "Single Choice", "options": ["Pyramid", "Ziggurat", "Shrine", "Palace"], "correct_answer": "Ziggurat", "feedback": "Ziggurats were temples built to honor the city\u2019s chief god."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Which group made up the largest social class in Sumer?", "type": "Single Choice", "options": ["Priests", "Kings", "Farmers and fishers", "Enslaved people"], "correct_answer": "Farmers and fishers", "feedback": "Most people in Sumer were middle-class farmers and fishers."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The Sumerian writing system was called:", "type": "Single Choice", "options": ["Hieroglyphics", "Alphabet", "Cuneiform", "Latin"], "correct_answer": "Cuneiform", "feedback": "Sumerians developed cuneiform, wedge-shaped marks on clay tablets."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Who held honored positions as record keepers in Sumerian society?", "type": "Single Choice", "options": ["Priests", "Scribes", "Merchants", "Artisans"], "correct_answer": "Scribes", "feedback": "Scribes kept records and often became judges or leaders."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The world\u2019s oldest known story, from Sumer, is called the Epic of _____.", "type": "Short Answer", "options": [], "correct_answer": "Gilgamesh", "feedback": "The Epic of Gilgamesh was a long poem about a king and his deeds."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Mesopotamian inventions included which of the following?", "type": "Multiple Choice", "options": ["The wheel", "The plow", "The sailboat", "Gunpowder"], "correct_answer": ["The wheel", "The plow", "The sailboat"], "feedback": "These innovations supported farming, transport, and trade."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Who created the world\u2019s first empire in Mesopotamia?", "type": "Single Choice", "options": ["Hammurabi", "Nebuchadnezzar", "Sargon", "Gilgamesh"], "correct_answer": "Sargon", "feedback": "Sargon of Akkad conquered Mesopotamia about 2340 B.C."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Hammurabi is best remembered for his:", "type": "Single Choice", "options": ["Laws", "Writing", "Palaces", "Calendar"], "correct_answer": "Laws", "feedback": "Hammurabi created a code of laws for Babylon."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "Assyrian kings divided their empire into political districts called:", "type": "Short Answer", "options": [], "correct_answer": "Provinces", "feedback": "Provinces were ruled by officials who collected taxes and enforced laws."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The Assyrians built one of the world\u2019s first great libraries in:", "type": "Single Choice", "options": ["Babylon", "Nineveh", "Uruk", "Jericho"], "correct_answer": "Nineveh", "feedback": "The Assyrian library at Nineveh held thousands of clay tablets."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The Chaldeans were the first to create a calendar with a:", "type": "Single Choice", "options": ["Five-day week", "Seven-day week", "Ten-day week", "Twelve-day week"], "correct_answer": "Seven-day week", "feedback": "Chaldean astronomers studied the sky and developed the seven-day week."}, {"subject": "History", "section": "Chapter 1 - Book Reading", "question": "The Chaldeans built the Hanging Gardens of:", "type": "Single Choice", "options": ["Babylon", "Uruk", "Nineveh", "Jericho"], "correct_answer": "Babylon", "feedback": "The Hanging Gardens of Babylon were a wonder of the ancient world."}], "Chapter 1 - Study Guide": [{"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Fossils are the preserved remains or traces of plants and animals.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Fossils are preserved remains/traces of organisms."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Which term means an early human-made weapon or tool?", "type": "Single Choice", "options": ["Fossil", "Artifact", "Scribe", "Caravan"], "correct_answer": "Artifact", "feedback": "Artifacts are early human-made objects (tools, weapons)."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "What do we call a person who moves from place to place?", "type": "Single Choice", "options": ["Nomad", "Scribe", "Artisan", "Caravan"], "correct_answer": "Nomad", "feedback": "Nomads move from place to place."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "An anthropologist primarily studies:", "type": "Single Choice", "options": ["Human societies", "Ancient plants", "Volcanoes", "Stars"], "correct_answer": "Human societies", "feedback": "Anthropologists study human societies and cultures."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "An archaeologist\u2019s work focuses on:", "type": "Single Choice", "options": ["Hunting for evidence of human settlements", "Writing new laws", "Mapping constellations", "Studying languages"], "correct_answer": "Hunting for evidence of human settlements", "feedback": "Archaeologists excavate and analyze past human settlements."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "\u201cMesopotamia\u201d literally means:", "type": "Single Choice", "options": ["Land beyond mountains", "Land between rivers", "People of the rivers", "Blessed valley"], "correct_answer": "Land between rivers", "feedback": "Mesopotamia = \u201cland between rivers.\u201d"}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "The wedge-shaped writing system of ancient Sumer is called:", "type": "Single Choice", "options": ["Hieroglyphics", "Cyrillic", "Cuneiform", "Linear B"], "correct_answer": "Cuneiform", "feedback": "Cuneiform is the Sumerian writing system."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Irrigation is a system designed to bring water to crops.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "That is the definition of irrigation."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "A complex society with government, culture, and writing is called a:", "type": "Single Choice", "options": ["Ziggurat", "Civilization", "Nation-state", "Village"], "correct_answer": "Civilization", "feedback": "Civilization = complex society with government, culture, writing."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "A temple built in Sumer to honor the gods was called a:", "type": "Single Choice", "options": ["Ziggurat", "Forum", "Stoa", "Pyramid"], "correct_answer": "Ziggurat", "feedback": "Ziggurats were temple complexes."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Skilled workers who made metal products, cloth, or pottery were called:", "type": "Single Choice", "options": ["Scribes", "Artisans", "Makers"], "correct_answer": "Artisans", "feedback": "Artisans were skilled craft workers."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "In early civilizations, a person specially trained to write was called a:", "type": "Single Choice", "options": ["Scribe", "Pharaoh", "Priest", "Monarch"], "correct_answer": "Scribe", "feedback": "Scribes were trained writers."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Who was the Babylonian king known for his law code?", "type": "Single Choice", "options": ["Hammurabi", "Nebuchadnezzar", "Sargon", "Shamash"], "correct_answer": "Hammurabi", "feedback": "Hammurabi issued a famous law code."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "What was the capital of the Assyrian Empire?", "type": "Single Choice", "options": ["Babylon", "Ur", "Nineveh", "Assland"], "correct_answer": "Nineveh", "feedback": "Nineveh was the Assyrian capital."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Which Chaldean king rebuilt Babylon into a magnificent city?", "type": "Single Choice", "options": ["Hammurabi", "Cyrus", "Nebuchadnezzar", "Darius"], "correct_answer": "Nebuchadnezzar", "feedback": "Nebuchadnezzar II was the great Chaldean king."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Traveling groups of merchants in the ancient Near East were called:", "type": "Single Choice", "options": ["Caravans", "Legions", "Guilds", "Columns"], "correct_answer": "Caravans", "feedback": "Caravans transported goods long distances."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "The Persians eventually captured Babylon.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The Persian Empire conquered Babylon."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "What made the Assyrian army particularly strong?", "type": "Single Choice", "options": ["Bronze helmets", "Iron made stronger", "Chariots alone", "Elephant corps"], "correct_answer": "Iron made stronger", "feedback": "The Assyrians\u2019 ability to harden iron gave them an edge."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Where was Babylon located?", "type": "Single Choice", "options": ["On the Nile River", "On the Tigris River", "On the Euphrates River", "On the Indus River"], "correct_answer": "On the Euphrates River", "feedback": "Babylon was on the Euphrates River."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Which modern-day contribution is credited to the Chaldeans?", "type": "Single Choice", "options": ["Zero as a number", "Seven-day week calendar", "Alphabetic writing", "Paper money"], "correct_answer": "Seven-day week calendar", "feedback": "The Chaldeans are associated with a seven-day week."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Two major contributions of the Paleolithic Age were:", "type": "Single Choice", "options": ["Metal plows and cities", "Fire and language", "Wheels and writing", "Banks and coins"], "correct_answer": "Fire and language", "feedback": "Paleolithic innovations include control of fire and development of language."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "What kind of technology did Paleolithic people primarily use?", "type": "Single Choice", "options": ["Tools", "Gunpowder", "Machines", "Ships"], "correct_answer": "Tools", "feedback": "Paleolithic technology centered on tools."}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Why do historians consider the farming (Neolithic) revolution the most important event in human history?", "type": "Multiple Choice", "options": ["It provided a steady food supply so the population grew.", "It allowed people to settle in one place and build homes.", "The larger population led to better security.", "It led to specialization such as crafts, arts, and tool making.", "old mcdonald had a farm would never have been known without it"], "correct_answer": ["It provided a steady food supply so the population grew.", "It allowed people to settle in one place and build homes.", "The larger population led to better security.", "It led to specialization such as crafts, arts, and tool making."], "feedback": "All of these except Old McDonald is correct!"}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Type the term for \u201ctemples built to honor gods.\u201d", "type": "Short Answer", "options": ["[n/a]"], "correct_answer": "Ziggurat", "feedback": "Answer is \u201cZiggurat.\u201d"}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Type the writing system used in ancient Sumer (wedge-shaped).", "type": "Short Answer", "options": ["[n/a]"], "correct_answer": "Cuneiform", "feedback": "Answer is \u201cCuneiform.\u201d"}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Type the word that means \u201cperson who moves from place to place.\u201d", "type": "Short Answer", "options": ["[n/a]"], "correct_answer": "Nomad", "feedback": "Answer is \u201cNomad.\u201d"}, {"subject": "History", "section": "Chapter 1 - Study Guide", "question": "Who captured Babylon from the Babylonians?", "type": "Single Choice", "options": ["Egyptians", "Persians", "Team Rocket", "Assyrians"], "correct_answer": "Persians", "feedback": "The Persian Empire conquered Babylon. The Assirians were destroyed by the babylondians long before that."}], "Chapter 2 \u2013 Section 1": [{"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The Egyptian civilization began along which river?", "type": "Single Choice", "options": ["Nile River", "Tigris River", "Euphrates River", "Indus River"], "correct_answer": "Nile River", "feedback": "Egypt developed along the Nile River in northeast Africa. Read page 38 for details."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The Nile River flows mainly in which direction?", "type": "Single Choice", "options": ["North", "South", "East", "West"], "correct_answer": "North", "feedback": "The Nile flows north from the heart of Africa to the Mediterranean Sea. Read page 39."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Rapids in the Nile that blocked enemy boats were called ____.", "type": "Short Answer", "options": [], "correct_answer": "cataracts", "feedback": "Cataracts are rocky rapids that protected Egypt\u2019s southern border. Read page 39."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "A delta is formed where a river ____.", "type": "Single Choice", "options": ["flows into a sea", "begins in mountains", "turns underground", "forms waterfalls"], "correct_answer": "flows into a sea", "feedback": "The Nile delta forms where the river branches into the Mediterranean Sea. Read page 39."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Which desert lies west of the Nile River?", "type": "Single Choice", "options": ["Sahara Desert", "Arabian Desert", "Gobi Desert", "Eastern Desert"], "correct_answer": "Sahara Desert", "feedback": "The Sahara, the world\u2019s largest desert, borders Egypt to the west. Read page 40."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Deserts and cataracts helped protect Egypt from invasion.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "These natural barriers kept Egypt safer than Mesopotamia. Read page 40."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The Egyptians called their fertile land Kemet because of its dark soil.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Kemet means \u201cBlack Land,\u201d named for the rich soil left after flooding. Read page 41."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Why did ancient Egyptians welcome the Nile\u2019s floods?", "type": "Single Choice", "options": ["They brought fertile soil", "They destroyed houses", "They caused disease", "They blocked trade"], "correct_answer": "They brought fertile soil", "feedback": "Nile floods left behind rich silt for farming. Read page 41."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The tool Egyptians used to lift water from the Nile was called a ____.", "type": "Short Answer", "options": [], "correct_answer": "shadoof", "feedback": "A shadoof was a bucket on a pole used to irrigate crops. Read page 41."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "What plant did Egyptians use to make paper?", "type": "Short Answer", "options": [], "correct_answer": "papyrus", "feedback": "Papyrus reeds from the Nile were pressed into sheets for writing. Read page 42."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The Egyptian writing system of picture symbols was called ____.", "type": "Short Answer", "options": [], "correct_answer": "hieroglyphics", "feedback": "Hieroglyphics combined pictures and sounds to represent ideas. Read page 42."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Which ruler united Upper and Lower Egypt?", "type": "Single Choice", "options": ["Narmer", "Khufu", "Ramses II", "Thutmose III"], "correct_answer": "Narmer", "feedback": "Narmer (Menes) united the two kingdoms around 3100 B.C. Read page 43."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Passing power from father to son created a ____.", "type": "Short Answer", "options": [], "correct_answer": "dynasty", "feedback": "A dynasty is a family line of rulers. Read page 44."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Which social class made up the largest group in Egypt?", "type": "Single Choice", "options": ["Farmers", "Priests", "Nobles", "Traders"], "correct_answer": "Farmers", "feedback": "Farmers and herders formed Egypt\u2019s largest social class. Read page 45."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Egyptian women could own property and obtain divorces.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Egyptian women had more rights than most in the ancient world. Read page 46."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The early Egyptian capital built by Narmer was ____.", "type": "Short Answer", "options": [], "correct_answer": "Memphis", "feedback": "Memphis lay between Upper and Lower Egypt. Read page 44."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "What was the purpose of the Nile in Egyptian trade?", "type": "Single Choice", "options": ["Transportation and trade route", "Religious ceremony only", "Boundary line", "Defense wall"], "correct_answer": "Transportation and trade route", "feedback": "The Nile allowed goods and people to move easily through Egypt. Read page 40."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Which feature made Egypt more secure than Mesopotamia?", "type": "Single Choice", "options": ["Natural barriers", "Strong army", "Bronze weapons", "High walls"], "correct_answer": "Natural barriers", "feedback": "Deserts and cataracts discouraged invasions. Read page 40."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "Which material was used to build Egyptian homes along the Nile?", "type": "Single Choice", "options": ["Mud bricks", "Stone", "Marble", "Wood"], "correct_answer": "Mud bricks", "feedback": "Mud from the Nile was dried into bricks for houses. Read page 46."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 1", "question": "The Egyptians developed geometry to measure land after floods.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "They resurveyed fields each year to replace washed-away boundaries. Read page 42."}], "Chapter 2 \u2013 Section 2": [{"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "What title was given to Egypt\u2019s kings?", "type": "Single Choice", "options": ["Pharaoh", "Emperor", "King", "Governor"], "correct_answer": "Pharaoh", "feedback": "Egyptian rulers were called pharaohs, meaning \u201cgreat house.\u201d Read page 48."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The pharaoh was believed to be the son of which god?", "type": "Single Choice", "options": ["Re", "Osiris", "Horus", "Amon"], "correct_answer": "Re", "feedback": "The pharaoh was viewed as the son of Re, the sun god. Read page 48."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The word \u201cpharaoh\u201d originally meant \u201cgreat house.\u201d", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The term referred to the royal palace itself. Read page 48."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "What was the main duty of Egypt\u2019s pharaohs?", "type": "Single Choice", "options": ["Maintain order", "Farm crops", "Trade goods", "Fight daily battles"], "correct_answer": "Maintain order", "feedback": "The pharaoh kept peace, justice, and strong government. Read page 49."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The process used to preserve bodies after death was called ____.", "type": "Short Answer", "options": [], "correct_answer": "embalming", "feedback": "Embalming preserved the body for the afterlife. Read page 49."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "A preserved wrapped body was called a ____.", "type": "Short Answer", "options": [], "correct_answer": "mummy", "feedback": "Mummies protected the spirit\u2019s body. Read page 49."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Which organ did Egyptians believe controlled a person\u2019s thoughts?", "type": "Single Choice", "options": ["Heart", "Brain", "Liver", "Stomach"], "correct_answer": "Heart", "feedback": "Egyptians thought the heart\u2014not the brain\u2014was the center of wisdom. Read page 50."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The god of the Nile River was ____.", "type": "Short Answer", "options": [], "correct_answer": "Hapi", "feedback": "Hapi ruled the Nile\u2019s waters and yearly floods. Read page 50."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The important goddess who represented motherhood was ____.", "type": "Short Answer", "options": [], "correct_answer": "Isis", "feedback": "Isis was wife of Osiris and symbol of loyal motherhood. Read page 50."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The god of the afterlife was ____.", "type": "Short Answer", "options": [], "correct_answer": "Osiris", "feedback": "Osiris judged the dead in the next world. Read page 50."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The collection of spells to reach the afterlife was called the ____.", "type": "Short Answer", "options": [], "correct_answer": "Book of the Dead", "feedback": "Egyptians used the Book of the Dead for safe passage. Read page 51."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Why did Egyptians embalm bodies?", "type": "Single Choice", "options": ["To prepare for afterlife", "To decorate tombs", "To study science", "To dry meat"], "correct_answer": "To prepare for afterlife", "feedback": "They believed preserving the body kept the spirit alive. Read page 51."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "What structure served as a tomb for pharaohs?", "type": "Single Choice", "options": ["Pyramid", "Palace", "Temple", "Shrine"], "correct_answer": "Pyramid", "feedback": "Pyramids protected pharaohs\u2019 bodies and treasures. Read page 52."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Which pharaoh built the Great Pyramid at Giza?", "type": "Single Choice", "options": ["Khufu", "Narmer", "Ramses II", "Thutmose III"], "correct_answer": "Khufu", "feedback": "The Great Pyramid was built for King Khufu around 2540 B.C. Read page 52."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "About how many years did it take to complete the Great Pyramid?", "type": "Single Choice", "options": ["20", "2", "100", "5"], "correct_answer": "20", "feedback": "It required 20 years and thousands of workers. Read page 53."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Workers used copper tools to cut limestone blocks.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Copper chisels shaped huge pyramid stones. Read page 53."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The Sphinx has the body of a lion and the head of a man.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The Great Sphinx guards pyramids near Giza. Read page 54."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Pyramids were built to protect pharaohs\u2019 bodies and belongings.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "They symbolized the pharaoh\u2019s link to the gods. Read page 52."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "What did Egyptians learn from embalming?", "type": "Single Choice", "options": ["Human anatomy", "Astronomy", "Mathematics", "Architecture"], "correct_answer": "Human anatomy", "feedback": "Embalming taught them about body organs and medicine. Read page 55."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Egyptians developed what mathematical skill for pyramid building?", "type": "Single Choice", "options": ["Geometry", "Algebra", "Calculus", "Trigonometry"], "correct_answer": "Geometry", "feedback": "They used geometry to measure angles and land. Read page 55."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "To find true north for pyramids, Egyptians studied the ____.", "type": "Short Answer", "options": [], "correct_answer": "stars", "feedback": "Astronomy helped them align pyramids precisely. Read page 55."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The Old Kingdom lasted from about 2600 B.C. to 2200 B.C.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The Old Kingdom was Egypt\u2019s first long stable period. Read page 48."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Who helped pharaohs govern districts of Egypt?", "type": "Single Choice", "options": ["Viziers and officials", "Priests only", "Soldiers", "Scribes alone"], "correct_answer": "Viziers and officials", "feedback": "They collected taxes and managed projects. Read page 49."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "The belief that a pharaoh\u2019s soul continued to rule after death explains why ____ were built.", "type": "Single Choice", "options": ["Pyramids", "Temples", "Statues", "Schools"], "correct_answer": "Pyramids", "feedback": "Egyptians believed the pharaoh became a god after death. Read page 52."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Most pyramid workers were enslaved people.", "type": "True/False", "options": ["True", "False"], "correct_answer": "False", "feedback": "Most were farmers working during flood season. Read page 53."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 2", "question": "Pharaohs had absolute power and their word was law.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The pharaoh directed religion, trade, and building. Read page 49."}], "Chapter 2 \u2013 Section 3": [{"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The period from about 2050 B.C. to 1670 B.C. is known as the ____.", "type": "Short Answer", "options": [], "correct_answer": "Middle Kingdom", "feedback": "The Middle Kingdom followed years of disorder and brought stability. Read page 60."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "What city became the new capital of Egypt during the Middle Kingdom?", "type": "Single Choice", "options": ["Thebes", "Memphis", "Giza", "Napata"], "correct_answer": "Thebes", "feedback": "Thebes became the capital under new pharaohs. Read page 61."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Pharaohs of the Middle Kingdom expanded Egypt\u2019s territory into which regions?", "type": "Multiple Choice", "options": ["Nubia", "Syria", "Palestine", "Libya"], "correct_answer": ["Nubia", "Syria", "Palestine", "Libya"], "feedback": "Egypt conquered lands in the south and northeast. Read page 61."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "What is a tribute?", "type": "Single Choice", "options": ["Forced payment", "Religious offering", "Gift of friendship", "Harvest share"], "correct_answer": "Forced payment", "feedback": "Conquered peoples sent tribute to Egypt\u2019s pharaohs. Read page 61."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Why were canals built during the Middle Kingdom?", "type": "Single Choice", "options": ["For irrigation and transport", "For defense", "To drain deserts", "To create barriers"], "correct_answer": "For irrigation and transport", "feedback": "Canals connected the Nile to the Red Sea for trade. Read page 61."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Pharaohs of the Middle Kingdom built tombs in cliffs called the ____.", "type": "Short Answer", "options": [], "correct_answer": "Valley of the Kings", "feedback": "Tombs were carved into cliffs west of the Nile near Thebes. Read page 62."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Who invaded Egypt around 1670 B.C.?", "type": "Single Choice", "options": ["Hyksos", "Assyrians", "Babylonians", "Hittites"], "correct_answer": "Hyksos", "feedback": "The Hyksos invaded using horse-drawn chariots and bronze weapons. Read page 63."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The Hyksos ruled Egypt for about 100 years.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "The Hyksos controlled northern Egypt until driven out. Read page 63."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Ahmose founded which Egyptian period after defeating the Hyksos?", "type": "Single Choice", "options": ["New Kingdom", "Old Kingdom", "Middle Kingdom", "Late Period"], "correct_answer": "New Kingdom", "feedback": "Ahmose reunited Egypt and began a powerful era. Read page 64."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The New Kingdom lasted from about 1550 B.C. to 1080 B.C.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "It marked Egypt\u2019s height of wealth and empire. Read page 64."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Who was one of Egypt\u2019s few women pharaohs?", "type": "Single Choice", "options": ["Hatshepsut", "Cleopatra", "Nefertiti", "Isis"], "correct_answer": "Hatshepsut", "feedback": "Hatshepsut ruled peacefully and expanded trade. Read page 65."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "What region did Hatshepsut\u2019s traders visit to acquire incense, ebony, and ivory?", "type": "Single Choice", "options": ["Punt", "Kush", "Babylon", "Crete"], "correct_answer": "Punt", "feedback": "Expeditions to Punt brought luxury goods. Read page 65."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Which pharaoh expanded Egypt\u2019s borders the farthest?", "type": "Single Choice", "options": ["Thutmose III", "Ramses II", "Ahmose", "Akhenaton"], "correct_answer": "Thutmose III", "feedback": "His armies reached the Euphrates River. Read page 66."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Thutmose III is often called the \u201cNapoleon of Egypt.\u201d", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "He was a skilled military leader who expanded the empire. Read page 66."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Akhenaton tried to make Egypt worship only one god named ____.", "type": "Short Answer", "options": [], "correct_answer": "Aton", "feedback": "Akhenaton introduced monotheism centered on Aton. Read page 67."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Akhenaton\u2019s changes angered Egypt\u2019s priests.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "He closed temples to other gods, weakening Egypt. Read page 67."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The boy pharaoh famous for treasures in his tomb was ____.", "type": "Short Answer", "options": [], "correct_answer": "Tutankhamen", "feedback": "King Tut\u2019s tomb, discovered in 1922, contained gold and artifacts. Read page 68."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Ramses II ruled Egypt for about how many years?", "type": "Single Choice", "options": ["66", "9", "21", "100"], "correct_answer": "66", "feedback": "Ramses II reigned from 1279\u20131213 B.C. Read page 69."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Ramses II built grand temples such as Abu Simbel.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "He built enormous temples carved from rock. Read page 69."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Egyptian temples also served as ____.", "type": "Single Choice", "options": ["Banks", "Schools", "Markets", "Barracks"], "correct_answer": "Banks", "feedback": "Temples stored gold and valuable goods. Read page 70."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "What group eventually conquered Egypt after the New Kingdom?", "type": "Single Choice", "options": ["Libyans", "Kushites", "Assyrians", "Persians"], "correct_answer": "Libyans", "feedback": "Foreign powers took control one after another. Read page 70."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The New Kingdom pharaohs were buried in massive pyramids.", "type": "True/False", "options": ["True", "False"], "correct_answer": "False", "feedback": "They were buried in the Valley of the Kings instead. Read page 62."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Why did Egypt decline after Ramses II?", "type": "Single Choice", "options": ["Weak rulers and invasions", "Plague", "Drought", "No trade"], "correct_answer": "Weak rulers and invasions", "feedback": "Internal conflict and attacks led to decline. Read page 70."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "Temples were economic as well as religious centers.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Temples managed land and goods for Egypt\u2019s wealth. Read page 70."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The pharaoh considered one of Egypt\u2019s greatest builders was ____.", "type": "Short Answer", "options": [], "correct_answer": "Ramses II", "feedback": "Ramses II built more monuments than any other ruler. Read page 69."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 3", "question": "The term \u201cempire\u201d means a nation that ____.", "type": "Single Choice", "options": ["Rules other lands", "Has one city only", "Lives in deserts", "Has no enemies"], "correct_answer": "Rules other lands", "feedback": "The New Kingdom became an empire controlling others. Read page 64."}], "Chapter 2 \u2013 Section 4": [{"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The land south of Egypt was known as ____.", "type": "Short Answer", "options": [], "correct_answer": "Nubia", "feedback": "Nubia lay along the upper Nile River. Read page 71."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The first kingdom to form in Nubia was ____.", "type": "Short Answer", "options": [], "correct_answer": "Kerma", "feedback": "Kerma became rich from trade and farming. Read page 72."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kerma\u2019s artisans were known for making items from ____.", "type": "Single Choice", "options": ["Gold", "Iron", "Silver", "Bronze"], "correct_answer": "Gold", "feedback": "Kerma\u2019s craftsmen made jewelry from gold and ivory. Read page 72."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Which pharaoh conquered Kerma after 50 years of war?", "type": "Single Choice", "options": ["Thutmose III", "Ramses II", "Narmer", "Akhenaton"], "correct_answer": "Thutmose III", "feedback": "He added Nubia to Egypt\u2019s empire. Read page 72."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "After Egypt\u2019s decline, Nubia formed a new kingdom called ____.", "type": "Short Answer", "options": [], "correct_answer": "Kush", "feedback": "Kush rose to power around 850 B.C. Read page 73."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The first capital of Kush was ____.", "type": "Short Answer", "options": [], "correct_answer": "Napata", "feedback": "Napata stood along the Nile near trade routes. Read page 73."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The Kushite king who conquered Egypt was ____.", "type": "Short Answer", "options": [], "correct_answer": "Piye", "feedback": "Piye united Kush and Egypt into one empire. Read page 74."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kushite kings admired and copied Egyptian culture.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "They built temples and pyramids in Egyptian style. Read page 74."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kush\u2019s later capital and iron center was ____.", "type": "Short Answer", "options": [], "correct_answer": "Meroe", "feedback": "Mero\u00eb became known for iron production and trade. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Which natural feature covers most of Nubia?", "type": "Single Choice", "options": ["Savanna", "Rainforest", "Coastal plain", "Mountains"], "correct_answer": "Savanna", "feedback": "Grassy savannas stretched across central Africa. Read page 71."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "What natural resources helped Kush grow wealthy?", "type": "Multiple Choice", "options": ["Iron ore", "Gold", "Ebony", "Leopard skins"], "correct_answer": ["Iron ore", "Gold", "Ebony", "Leopard skins"], "feedback": "Kush traded these goods widely. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kushite kings were chosen by the god ____.", "type": "Short Answer", "options": [], "correct_answer": "Amon-Re", "feedback": "Priests said Amon-Re selected each king. Read page 73."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kushite women, including queens, sometimes ruled the kingdom.", "type": "True/False", "options": ["True", "False"], "correct_answer": "True", "feedback": "Queens called Kandakes held great power. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The Kushites learned ironmaking from the ____.", "type": "Single Choice", "options": ["Assyrians", "Phoenicians", "Egyptians", "Babylonians"], "correct_answer": "Assyrians", "feedback": "Assyrians introduced ironworking to Kush. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kush traded goods as far as ____.", "type": "Multiple Choice", "options": ["Arabia", "India", "China", "Mediterranean"], "correct_answer": ["Arabia", "India", "Mediterranean"], "feedback": "Kush\u2019s merchants linked Africa with Asia and the Mediterranean. Read page 76."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The kingdom that eventually conquered Kush around A.D. 350 was ____.", "type": "Single Choice", "options": ["Axum", "Libya", "Egypt", "Babylon"], "correct_answer": "Axum", "feedback": "Axum from Ethiopia destroyed Mero\u00eb. Read page 77."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Kush\u2019s economy was based mostly on ____.", "type": "Single Choice", "options": ["Trade", "Farming", "Fishing", "Mining"], "correct_answer": "Trade", "feedback": "Kush traded iron and luxury goods. Read page 76."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The people of Kush spoke a language written in ____.", "type": "Single Choice", "options": ["Meroitic script", "Hieroglyphics", "Greek", "Cuneiform"], "correct_answer": "Meroitic script", "feedback": "Kushites developed their own written language. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "When Egypt ruled Nubia, Nubians adopted ____.", "type": "Single Choice", "options": ["Egyptian religion", "Greek customs", "Roman laws", "Phoenician art"], "correct_answer": "Egyptian religion", "feedback": "Nubians worshiped Egyptian gods and built temples. Read page 74."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "What item gave Kush its economic strength?", "type": "Single Choice", "options": ["Iron", "Copper", "Stone", "Silver"], "correct_answer": "Iron", "feedback": "Iron tools and weapons fueled Kush\u2019s power. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "After losing Egypt, Kush\u2019s power shifted south to ____.", "type": "Single Choice", "options": ["Meroe", "Thebes", "Kerma", "Napata"], "correct_answer": "Meroe", "feedback": "Mero\u00eb became the center of a new era. Read page 75."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "Which queen led Kush to battle against the Romans?", "type": "Short Answer", "options": [], "correct_answer": "Amanirenas", "feedback": "Queen Amanirenas fought Rome and preserved independence. Read page 77."}, {"subject": "History", "section": "Chapter 2 \u2013 Section 4", "question": "The fall of Kush resulted mainly from ____.", "type": "Single Choice", "options": ["Loss of trade", "Earthquakes", "Floods", "Disease"], "correct_answer": "Loss of trade", "feedback": "Trade routes shifted and resources declined. Read page 77."}]}};
+
+
+let currentQuiz = [];
+let currentIndex = 0;
+let userAnswers = [];
+let showFeedback = true;
+
+// Wait for DOM to be ready
+document.addEventListener('DOMContentLoaded', function() {
+    // Debug: Check if data loaded
+    console.log('ALL_QUESTIONS:', ALL_QUESTIONS);
+    console.log('Subjects found:', Object.keys(ALL_QUESTIONS));
+
+    // Initialize - populate subjects
+    const subjects = Object.keys(ALL_QUESTIONS).sort();
+    const subjectSelect = document.getElementById('subject-select');
+
+    if (!subjectSelect) {
+        console.error('subject-select element not found!');
+        return;
+    }
+
+    if (subjects.length === 0) {
+        console.error('No subjects found in data!');
+        subjectSelect.innerHTML = '<option value="">No subjects found - check data</option>';
+    } else {
+        console.log('Populating', subjects.length, 'subjects');
+        subjects.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            subjectSelect.appendChild(opt);
+        });
+    }
+
+    // When subject changes, show sections
+    subjectSelect.addEventListener('change', (e) => {
+        const subject = e.target.value;
+        const sectionsList = document.getElementById('sections-list');
+        sectionsList.innerHTML = '';
+
+        if (!subject) return;
+
+        const sections = Object.keys(ALL_QUESTIONS[subject]).sort();
+        sections.forEach(section => {
+            const label = document.createElement('label');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.value = section;
+            label.appendChild(cb);
+            label.appendChild(document.createTextNode(' ' + section));
+            sectionsList.appendChild(label);
+        });
+    });
+
+    // Start quiz
+    document.getElementById('start-quiz-btn').addEventListener('click', () => {
+        const subject = subjectSelect.value;
+    const selectedSections = Array.from(document.querySelectorAll('#sections-list input:checked')).map(cb => cb.value);
+    showFeedback = document.getElementById('show-feedback').checked;
+
+    if (!subject || selectedSections.length === 0) {
+        alert('Please select a subject and at least one section');
+        return;
+    }
+
+    // Build quiz with selected sections
+    currentQuiz = [];
+    selectedSections.forEach(section => {
+        currentQuiz.push(...ALL_QUESTIONS[subject][section]);
+    });
+
+    // Shuffle questions every time
+    for (let i = currentQuiz.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentQuiz[i], currentQuiz[j]] = [currentQuiz[j], currentQuiz[i]];
+    }
+
+    // Shuffle options for each question
+    currentQuiz.forEach(q => {
+        if (q.options && q.options.length > 0) {
+            q.shuffledOptions = [...q.options];
+            for (let i = q.shuffledOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [q.shuffledOptions[i], q.shuffledOptions[j]] = [q.shuffledOptions[j], q.shuffledOptions[i]];
+            }
+        }
+    });
+
+    userAnswers = new Array(currentQuiz.length).fill(null);
+    currentIndex = 0;
+
+    document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    document.getElementById('total').textContent = currentQuiz.length;
+    showQuestion(0);
+    });
+
+    // Back button
+    document.getElementById('back-btn').addEventListener('click', () => {
+        if (confirm('Are you sure? Your progress will be lost.')) {
+            location.reload();
+        }
+    });
+}); // End DOMContentLoaded
+
+function showQuestion(index) {
+    currentIndex = index;
+    const q = currentQuiz[index];
+
+    document.getElementById('current').textContent = index + 1;
+
+    const container = document.getElementById('question-container');
+    container.innerHTML = '';
+
+    const qText = document.createElement('div');
+    qText.className = 'question-text';
+    qText.textContent = (index + 1) + '. ' + q.question;
+    container.appendChild(qText);
+
+    if (q.type === 'Short Answer') {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'answer-input';
+        input.value = userAnswers[index] || '';
+        input.addEventListener('input', (e) => {
+            userAnswers[index] = e.target.value;
+            updateNavButton();
+        });
+        container.appendChild(input);
+    } else {
+        const ul = document.createElement('ul');
+        ul.className = 'options-list';
+        const inputType = q.type === 'Multiple Choice' ? 'checkbox' : 'radio';
+        const options = q.shuffledOptions || q.options;
+
+        options.forEach(opt => {
+            const li = document.createElement('li');
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            input.type = inputType;
+            input.name = 'q' + index;
+            input.value = opt;
+
+            if (q.type === 'Multiple Choice') {
+                const current = userAnswers[index] || [];
+                input.checked = current.includes(opt);
+                input.addEventListener('change', (e) => {
+                    if (!userAnswers[index]) userAnswers[index] = [];
+                    if (e.target.checked) {
+                        if (!userAnswers[index].includes(opt)) userAnswers[index].push(opt);
+                    } else {
+                        userAnswers[index] = userAnswers[index].filter(a => a !== opt);
+                    }
+                    updateNavButton();
+                });
+            } else {
+                input.checked = userAnswers[index] === opt;
+                input.addEventListener('change', (e) => {
+                    if (e.target.checked) userAnswers[index] = opt;
+                    updateNavButton();
+                });
+            }
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(opt));
+            li.appendChild(label);
+            ul.appendChild(li);
+        });
+        container.appendChild(ul);
+    }
+
+    // Show existing feedback if revisiting
+    if (showFeedback && userAnswers[index] !== null && container.querySelector('.feedback') === null) {
+        const existing = document.getElementById('question-container').dataset.feedbackShown;
+        if (existing === String(index)) {
+            showQuestionFeedback(index);
+        }
+    }
+
+    updateNavButton();
+}
+
+function showQuestionFeedback(index) {
+    const q = currentQuiz[index];
+    const userAns = userAnswers[index];
+    const container = document.getElementById('question-container');
+
+    if (container.querySelector('.feedback')) return;
+
+    const isCorrect = gradeAnswer(q, userAns);
+    const feedback = document.createElement('div');
+    feedback.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+
+    if (isCorrect) {
+        feedback.innerHTML = '<strong>✓ Correct!</strong>';
+    } else {
+        feedback.innerHTML = '<strong>✗ Incorrect.</strong> Correct: ' + formatAnswer(q.correct_answer);
+    }
+
+    if (q.feedback) {
+        feedback.innerHTML += '<br><br>' + q.feedback;
+    }
+
+    container.appendChild(feedback);
+    container.dataset.feedbackShown = index;
+}
+
+function updateNavButton() {
+    const btn = document.getElementById('next-btn');
+    const feedbackExists = document.getElementById('question-container').querySelector('.feedback');
+
+    if (showFeedback && userAnswers[currentIndex] !== null && !feedbackExists) {
+        btn.textContent = 'Check Answer';
+        btn.onclick = () => {
+            showQuestionFeedback(currentIndex);
+            updateNavButton();
+        };
+    } else if (currentIndex < currentQuiz.length - 1) {
+        btn.textContent = 'Next →';
+        btn.onclick = () => showQuestion(currentIndex + 1);
+    } else {
+        btn.textContent = 'Finish Quiz';
+        btn.onclick = finishQuiz;
+    }
+}
+
+function gradeAnswer(q, userAns) {
+    if (!userAns) return false;
+    if (q.type === 'Multiple Choice') {
+        const correct = new Set(Array.isArray(q.correct_answer) ? q.correct_answer : q.correct_answer.split(';').map(a => a.trim()));
+        const user = new Set(Array.isArray(userAns) ? userAns : [userAns]);
+        return correct.size === user.size && [...correct].every(a => user.has(a));
+    }
+    if (q.type === 'Short Answer') {
+        return String(q.correct_answer).trim().toLowerCase() === String(userAns).trim().toLowerCase();
+    }
+    return String(q.correct_answer) === String(userAns);
+}
+
+function formatAnswer(ans) {
+    return Array.isArray(ans) ? ans.join('; ') : ans;
+}
+
+function finishQuiz() {
+    let correct = 0;
+    currentQuiz.forEach((q, i) => {
+        if (gradeAnswer(q, userAnswers[i])) correct++;
+    });
+
+    const results = document.getElementById('results');
+    const pct = Math.round((correct / currentQuiz.length) * 100);
+
+    let html = '<div class="score-summary">Score: ' + correct + '/' + currentQuiz.length + ' (' + pct + '%)</div>';
+
+    currentQuiz.forEach((q, i) => {
+        const isCorrect = gradeAnswer(q, userAnswers[i]);
+        html += '<div class="result-item ' + (isCorrect ? 'correct' : 'incorrect') + '">';
+        html += '<div style="font-weight:bold">' + (i+1) + '. ' + q.question + '</div>';
+        html += '<div>Your answer: ' + formatAnswer(userAnswers[i] || '(no answer)') + '</div>';
+        if (!isCorrect) {
+            html += '<div style="color:#28a745">Correct: ' + formatAnswer(q.correct_answer) + '</div>';
+        }
+        if (q.feedback) {
+            html += '<div class="feedback">' + q.feedback + '</div>';
+        }
+        html += '</div>';
+    });
+
+    html += '<button class="btn-primary" onclick="location.reload()">New Quiz</button>';
+
+    results.innerHTML = html;
+    results.classList.remove('hidden');
+    document.getElementById('question-container').classList.add('hidden');
+    document.getElementById('next-btn').classList.add('hidden');
+}
+
+
+// Service worker
+if ('serviceWorker' in navigator) {
+    const swCode = `
+self.addEventListener('install', (event) => {
+    event.waitUntil(caches.open('quiz-v1').then(cache => cache.addAll(['/'])));
+});
+self.addEventListener('fetch', (event) => {
+    event.respondWith(caches.match(event.request).then(r => r || fetch(event.request)));
+});
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(blob));
+}
+    </script>
+</body>
+</html>
